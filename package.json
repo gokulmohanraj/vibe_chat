@@ -1,0 +1,26 @@
+{
+  "name": "vibe_chat",
+  "version": "1.0.0",
+  "description": "Vibe Chat — A full-featured, real-time WhatsApp-inspired messaging web application with Node.js, Socket.IO, WebRTC, and SQLite.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/seed.js --force"
+  },
+  "keywords": [
+    "chat",
+    "whatsapp-clone",
+    "realtime",
+    "socketio",
+    "webrtc",
+    "sqlite",
+    "vibe-chat"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "socket.io": "^4.8.1"
+  }
+}

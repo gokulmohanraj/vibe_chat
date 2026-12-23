@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="emerald" data-font="medium">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Vibe Chat — Real-time WhatsApp-inspired messaging with voice notes, polls, events, status stories, communities, channels, and WebRTC calls." />
+  <meta name="theme-color" content="#008069" />
+  <title>Vibe Chat — Fast, Expressive Messaging</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Auth Screen -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-backdrop"></div>
+    <div class="auth-container">
+      <div class="auth-brand-pane">
+        <div class="brand-lockup">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <path d="M18 3C9.716 3 3 9.38 3 17.25c0 2.947.943 5.685 2.558 7.957L3.5 32.5l7.716-2.023A15.47 15.47 0 0 0 18 31.5c8.284 0 15-6.38 15-14.25S26.284 3 18 3Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M11.5 14.5c2 4.8 4.8 7.2 8.7 8.4l2.1-2.2c.3-.3.8-.4 1.2-.2 1 .4 2.2.7 3.4.8.4 0 .7.4.7.8v2.6c0 .5-.4.9-.9.9C17.2 25.6 10.4 18.8 10.4 10.3c0-.5.4-.9.9-.9h2.6c.4 0 .8.3.8.7.1 1.2.4 2.3.8 3.4.1.4 0 .8-.2 1.1l-3.8-.1Z" fill="currentColor" transform="scale(0.88) translate(2.5, 2.2)"/>
+            </svg>
+          </div>
+          <div>
+            <h1>Vibe Chat</h1>
+            <p class="brand-tagline">Private, instant messaging built for real conversations.</p>
+          </div>
+        </div>
+        <div class="auth-features">
+          <div class="auth-feature">
+            <span class="auth-feat-dot"></span>
+            <div><strong>Real-time chats &amp; groups</strong><span>Typing indicators, read receipts, replies, reactions, edits &amp; polls</span></div>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feat-dot"></span>
+            <div><strong>Status, communities &amp; channels</strong><span>24-hour photo &amp; text stories, broadcast feeds &amp; sub-groups</span></div>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feat-dot"></span>
+            <div><strong>Voice notes &amp; WebRTC calls</strong><span>Audio/video calling, sketch pad, disappearing messages &amp; chat lock</span></div>
+          </div>
+        </div>
+        <div class="demo-switcher">
+          <span class="demo-switcher-label">Try instantly with a demo account</span>
+          <div id="demo-users-grid" class="demo-users-grid"></div>
+        </div>
+      </div>
+
+      <div class="auth-form-pane">
+        <div class="auth-tabs" role="tablist">
+          <button id="auth-tab-login" class="auth-tab active" role="tab" aria-selected="true" type="button">Log in</button>
+          <button id="auth-tab-register" class="auth-tab" role="tab" aria-selected="false" type="button">Create account</button>
+        </div>
+
+        <form id="login-form" class="auth-form" autocomplete="on">
+          <div class="field">
+            <label for="login-username">Username or phone</label>
+            <input id="login-username" type="text" placeholder="e.g. aarav" required value="aarav" />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" placeholder="Enter your password" required value="vibe1234" />
+          </div>
+          <p class="form-hint">Demo accounts share password <code>vibe1234</code></p>
+          <div id="login-error" class="form-error hidden" role="alert"></div>
+          <button id="login-submit" class="btn btn-primary btn-block" type="submit">Sign in to Vibe Chat</button>
+        </form>
+
+        <form id="register-form" class="auth-form hidden" autocomplete="on">
+          <div class="field">
+            <label for="reg-name">Full name</label>
+            <input id="reg-name" type="text" placeholder="e.g. Ananya Rao" required />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="reg-username">Username</label>
+              <input id="reg-username" type="text" placeholder="ananya" required />
+            </div>
+            <div class="field">
+              <label for="reg-phone">Phone (optional)</label>
+              <input id="reg-phone" type="tel" placeholder="+91 98..." />
+            </div>
+          </div>
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <input id="reg-password" type="password" placeholder="At least 6 characters" required minlength="6" />
+          </div>
+          <div id="register-error" class="form-error hidden" role="alert"></div>
+          <button id="register-submit" class="btn btn-primary btn-block" type="submit">Create Vibe Chat Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Left Navigation Rail -->
+    <nav id="nav-rail" class="nav-rail" aria-label="Primary navigation">
+      <div class="rail-group">
+        <button id="rail-chats" class="rail-btn active" data-tab="chats" title="Chats (1)" aria-label="Chats">
+          <span class="rail-icon" data-icon="messageSquare"></span>
+          <span id="badge-chats" class="rail-badge hidden">0</span>
+        </button>
+        <button id="rail-status" class="rail-btn" data-tab="status" title="Status (2)" aria-label="Status">
+          <span class="rail-icon" data-icon="circleDashed"></span>
+          <span id="badge-status" class="rail-dot hidden"></span>
+        </button>
+        <button id="rail-channels" class="rail-btn" data-tab="channels" title="Channels (3)" aria-label="Channels">
+          <span class="rail-icon" data-icon="radio"></span>
+        </button>
+        <button id="rail-communities" class="rail-btn" data-tab="communities" title="Communities (4)" aria-label="Communities">
+          <span class="rail-icon" data-icon="users"></span>
+        </button>
+        <button id="rail-calls" class="rail-btn" data-tab="calls" title="Calls (5)" aria-label="Calls">
+          <span class="rail-icon" data-icon="phone"></span>
+          <span id="badge-calls" class="rail-badge hidden">0</span>
+        </button>
+      </div>
+      <div class="rail-group rail-bottom">
+        <button id="rail-theme" class="rail-btn" title="Toggle theme" aria-label="Toggle light or dark theme">
+          <span class="rail-icon" data-icon="moon"></span>
+        </button>
+        <button id="rail-starred" class="rail-btn" data-tab="starred" title="Starred messages" aria-label="Starred messages">
+          <span class="rail-icon" data-icon="star"></span>
+        </button>
+        <button id="rail-settings" class="rail-btn" data-tab="settings" title="Settings" aria-label="Settings">
+          <span class="rail-icon" data-icon="settings"></span>
+        </button>
+        <button id="rail-profile" class="rail-avatar-btn" title="Profile &amp; Account" aria-label="Profile">
+          <div id="rail-my-avatar" class="avatar avatar-sm"></div>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Left Sidebar Pane -->
+    <aside id="sidebar-pane" class="sidebar-pane">
+      <div id="sidebar-header" class="sidebar-header"></div>
+      <div id="sidebar-search-wrap" class="sidebar-search-wrap"></div>
+      <div id="sidebar-filters" class="sidebar-filters"></div>
+      <div id="sidebar-content" class="sidebar-content scroll-area"></div>
+    </aside>
+
+    <!-- Center Chat Canvas -->
+    <main id="main-pane" class="main-pane">
+      <div id="empty-state" class="empty-state">
+        <div class="empty-card">
+          <div class="empty-logo">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M24 5C13.507 5 5 12.93 5 22.7c0 3.663 1.196 7.065 3.243 9.888L5.7 42l9.776-2.515A19.6 19.6 0 0 0 24 41.4c10.493 0 19-7.93 19-17.7S34.493 5 24 5Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M16 19.5c2.2 5.4 5.4 8 9.7 9.4l2.3-2.5c.4-.4.9-.5 1.4-.3 1.2.5 2.5.8 3.8.9.5 0 .8.4.8.9v2.8c0 .5-.4 1-1 1C22.4 31.7 15 24.3 15 15c0-.5.4-1 1-1h2.8c.5 0 .9.3.9.8.1 1.3.4 2.6.9 3.8.2.5.1 1-.3 1.4l-4.3-.5Z" fill="currentColor" transform="scale(0.84) translate(4.5, 3.8)"/>
+            </svg>
+          </div>
+          <h2>Vibe Chat Web</h2>
+          <p>Select a conversation to start messaging, share photos &amp; voice notes, vote on polls, view 24-hour status stories, or launch a live voice &amp; video call.</p>
+          <div class="empty-actions">
+            <button id="empty-new-chat" class="btn btn-primary" type="button">Start a new chat</button>
+            <button id="empty-new-group" class="btn btn-secondary" type="button">Create a group</button>
+          </div>
+          <div class="empty-footer">
+            <span data-icon="lock"></span>
+            <span>Messages persisted locally with SQLite &amp; synced live via Socket.IO</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Chat View -->
+      <section id="chat-view" class="chat-view hidden" aria-label="Active conversation">
+        <header id="chat-header" class="chat-header"></header>
+        <div id="pinned-banner" class="pinned-banner hidden"></div>
+        <div id="messages-wrap" class="messages-wrap" data-wallpaper="doodle-warm">
+          <div id="drop-overlay" class="drop-overlay hidden">
+            <div class="drop-card">
+              <span data-icon="upload"></span>
+              <strong>Drop files to send</strong>
+              <span>Images, videos, audio, or documents (max 25 MB)</span>
+            </div>
+          </div>
+          <div id="messages-container" class="messages-container scroll-area"></div>
+          <button id="scroll-bottom-btn" class="scroll-bottom-btn hidden" title="Scroll to latest" aria-label="Scroll to latest message">
+            <span data-icon="chevronDown"></span>
+            <span id="scroll-unread-badge" class="scroll-unread-badge hidden">0</span>
+          </button>
+        </div>
+        <div id="reply-preview-bar" class="reply-preview-bar hidden"></div>
+        <div id="formatting-bar" class="formatting-bar hidden">
+          <button data-fmt="*" title="Bold (*text*)"><strong>B</strong></button>
+          <button data-fmt="_" title="Italic (_text_)"><em>I</em></button>
+          <button data-fmt="~" title="Strikethrough (~text~)"><s>S</s></button>
+          <button data-fmt="`" title="Monospace (`code`)"><code>&lt;/&gt;</code></button>
+        </div>
+        <div id="emoji-drawer" class="emoji-drawer hidden"></div>
+        <footer id="chat-composer" class="chat-composer"></footer>
+      </section>
+    </main>
+
+    <!-- Right Context Drawer (Info / Search / Members) -->
+    <aside id="right-drawer" class="right-drawer hidden" aria-label="Details panel"></aside>
+  </div>
+
+  <!-- Overlays & Modals -->
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+  <div id="context-menu" class="context-menu hidden" role="menu"></div>
+  <div id="popover-root" class="popover-root hidden"></div>
+  <div id="lightbox-root" class="lightbox-root hidden"></div>
+  <div id="story-viewer" class="story-viewer hidden"></div>
+  <div id="call-overlay" class="call-overlay hidden"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Hidden file inputs -->
+  <input id="file-input-media" type="file" accept="image/*,video/*" class="hidden" multiple />
+  <input id="file-input-doc" type="file" accept=".pdf,.doc,.docx,.txt,.zip,.json,.csv,.xls,.xlsx,.ppt,.pptx,image/*,audio/*" class="hidden" />
+  <input id="file-input-avatar" type="file" accept="image/*" class="hidden" />
+  <input id="file-input-status" type="file" accept="image/*,video/*" class="hidden" />
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+/* Vibe Chat — Design Tokens & Theme System */
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+
+  /* Accent defaults (Emerald / refined WhatsApp Teal) */
+  --accent: #008069;
+  --accent-bright: #00a884;
+  --accent-hover: #006b57;
+  --accent-soft: rgba(0, 168, 132, 0.12);
+  --accent-ring: rgba(0, 168, 132, 0.28);
+  --tick-read: #53bdeb;
+
+  /* Light Theme */
+  --bg-app: #eae6df;
+  --bg-rail: #f0f2f5;
+  --bg-sidebar: #ffffff;
+  --bg-header: #f0f2f5;
+  --bg-elevated: #ffffff;
+  --bg-input: #f0f2f5;
+  --bg-composer-field: #ffffff;
+  --bg-hover: #f5f6f6;
+  --bg-active: #ebebec;
+  --bg-bubble-in: #ffffff;
+  --bg-bubble-out: #d9fdd3;
+  --bg-bubble-system: rgba(255, 255, 255, 0.92);
+  --bg-canvas: #efeae2;
+  --bg-pill: #f0f2f5;
+  --bg-pill-active: #e7fce3;
+  --text-pill-active: #006b57;
+  --bg-modal: #ffffff;
+  --bg-backdrop: rgba(11, 20, 26, 0.56);
+
+  --text-primary: #111b21;
+  --text-secondary: #54656f;
+  --text-muted: #667781;
+  --text-inverse: #ffffff;
+  --text-danger: #d92d20;
+  --bg-danger-soft: rgba(217, 45, 32, 0.1);
+
+  --border-subtle: #e9edef;
+  --border-strong: #d1d7db;
+  --divider: rgba(17, 27, 33, 0.08);
+
+  --shadow-sm: 0 1px 2px rgba(11, 20, 26, 0.08);
+  --shadow-md: 0 6px 20px rgba(11, 20, 26, 0.12);
+  --shadow-lg: 0 18px 48px rgba(11, 20, 26, 0.22);
+  --bubble-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 999px;
+
+  --msg-font-size: 14.2px;
+  --rail-width: 64px;
+  --sidebar-width: 380px;
+  --drawer-width: 348px;
+}
+
+/* Dark Theme — Deep Slate Teal (not pure black) */
+[data-theme="dark"] {
+  --bg-app: #0b141a;
+  --bg-rail: #202c33;
+  --bg-sidebar: #111b21;
+  --bg-header: #202c33;
+  --bg-elevated: #233138;
+  --bg-input: #202c33;
+  --bg-composer-field: #2a3942;
+  --bg-hover: #202c33;
+  --bg-active: #2a3942;
+  --bg-bubble-in: #202c33;
+  --bg-bubble-out: #005c4b;
+  --bg-bubble-system: rgba(24, 34, 41, 0.94);
+  --bg-canvas: #0b141a;
+  --bg-pill: #202c33;
+  --bg-pill-active: #0a332c;
+  --text-pill-active: #00a884;
+  --bg-modal: #233138;
+  --bg-backdrop: rgba(0, 0, 0, 0.72);
+
+  --text-primary: #e9edef;
+  --text-secondary: #aebac1;
+  --text-muted: #8696a0;
+  --text-danger: #f97066;
+  --bg-danger-soft: rgba(249, 112, 102, 0.14);
+
+  --border-subtle: #222d34;
+  --border-strong: #374650;
+  --divider: rgba(233, 237, 239, 0.08);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 20px 54px rgba(0, 0, 0, 0.6);
+  --bubble-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.28);
+}
+
+/* Selectable Accent Palettes */
+[data-accent="emerald"] {
+  --accent: #008069;
+  --accent-bright: #00a884;
+  --accent-hover: #006b57;
+  --accent-soft: rgba(0, 168, 132, 0.13);
+  --accent-ring: rgba(0, 168, 132, 0.28);
+}
+[data-accent="ocean"] {
+  --accent: #0369a1;
+  --accent-bright: #0284c7;
+  --accent-hover: #075985;
+  --accent-soft: rgba(2, 132, 199, 0.13);
+  --accent-ring: rgba(2, 132, 199, 0.28);
+}
+[data-theme="light"][data-accent="ocean"] { --bg-bubble-out: #dbeafe; --bg-pill-active: #e0f2fe; --text-pill-active: #0369a1; }
+[data-theme="dark"][data-accent="ocean"] { --bg-bubble-out: #0c4a6e; --bg-pill-active: #082f49; --text-pill-active: #38bdf8; }
+
+[data-accent="amber"] {
+  --accent: #b45309;
+  --accent-bright: #d97706;
+  --accent-hover: #92400e;
+  --accent-soft: rgba(217, 119, 6, 0.13);
+  --accent-ring: rgba(217, 119, 6, 0.28);
+}
+[data-theme="light"][data-accent="amber"] { --bg-bubble-out: #fef3c7; --bg-pill-active: #fef3c7; --text-pill-active: #b45309; }
+[data-theme="dark"][data-accent="amber"] { --bg-bubble-out: #78350f; --bg-pill-active: #451a03; --text-pill-active: #fbbf24; }
+
+[data-accent="coral"] {
+  --accent: #be123c;
+  --accent-bright: #e11d48;
+  --accent-hover: #9f1239;
+  --accent-soft: rgba(225, 29, 72, 0.12);
+  --accent-ring: rgba(225, 29, 72, 0.28);
+}
+[data-theme="light"][data-accent="coral"] { --bg-bubble-out: #ffe4e6; --bg-pill-active: #ffe4e6; --text-pill-active: #be123c; }
+[data-theme="dark"][data-accent="coral"] { --bg-bubble-out: #881337; --bg-pill-active: #4c0519; --text-pill-active: #fb7185; }
+
+/* Font Size Scaling */
+[data-font="small"] { --msg-font-size: 13px; }
+[data-font="medium"] { --msg-font-size: 14.2px; }
+[data-font="large"] { --msg-font-size: 16px; }
+
+/* Chat Wallpapers */
+.messages-wrap[data-wallpaper="doodle-warm"] {
+  background-color: var(--bg-canvas);
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23888278' stroke-opacity='0.14' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 22h16a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H24l-6 5V26a4 4 0 0 1 4-4z'/%3E%3Ccircle cx='78' cy='24' r='7'/%3E%3Cpath d='M75 24l2 2 4-4'/%3E%3Cpath d='M98 76l4-10 4 10-8-6h8z'/%3E%3Cpath d='M22 86c0-5 8-9 8-9s8 4 8 9a8 8 0 0 1-16 0z'/%3E%3Crect x='54' y='64' width='18' height='14' rx='3'/%3E%3Ccircle cx='60' cy='70' r='2'/%3E%3Cpath d='M54 75l5-4 4 3 4-4 5 5'/%3E%3Cpath d='M16 58c4-4 8 4 12 0'/%3E%3Ccircle cx='96' cy='42' r='2'/%3E%3Cpath d='M48 28l4-4M52 28l-4-4'/%3E%3Cpath d='M84 96a6 6 0 1 0 10-4'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+[data-theme="dark"] .messages-wrap[data-wallpaper="doodle-warm"] {
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2399a8b2' stroke-opacity='0.065' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 22h16a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H24l-6 5V26a4 4 0 0 1 4-4z'/%3E%3Ccircle cx='78' cy='24' r='7'/%3E%3Cpath d='M75 24l2 2 4-4'/%3E%3Cpath d='M98 76l4-10 4 10-8-6h8z'/%3E%3Cpath d='M22 86c0-5 8-9 8-9s8 4 8 9a8 8 0 0 1-16 0z'/%3E%3Crect x='54' y='64' width='18' height='14' rx='3'/%3E%3Ccircle cx='60' cy='70' r='2'/%3E%3Cpath d='M54 75l5-4 4 3 4-4 5 5'/%3E%3Cpath d='M16 58c4-4 8 4 12 0'/%3E%3Ccircle cx='96' cy='42' r='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+.messages-wrap[data-wallpaper="forest"] {
+  background: linear-gradient(155deg, rgba(16, 102, 82, 0.16), rgba(15, 76, 65, 0.08)), var(--bg-canvas);
+}
+.messages-wrap[data-wallpaper="ocean"] {
+  background: linear-gradient(160deg, rgba(14, 116, 144, 0.14), rgba(30, 64, 175, 0.07)), var(--bg-canvas);
+}
+.messages-wrap[data-wallpaper="sunset"] {
+  background: linear-gradient(150deg, rgba(234, 88, 12, 0.12), rgba(217, 119, 6, 0.08)), var(--bg-canvas);
+}
+.messages-wrap[data-wallpaper="slate"] {
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(rgba(100, 116, 139, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.messages-wrap[data-wallpaper="minimal"] {
+  background-color: var(--bg-canvas);
+  background-image: none;
+}

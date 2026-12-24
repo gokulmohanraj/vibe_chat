@@ -42,6 +42,7 @@ const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 
 const app = express();
+app.set('trust proxy', 1);
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: { origin: false },
@@ -51,6 +52,10 @@ const io = new Server(server, {
 app.use(express.json({ limit: '6mb' }));
 app.use('/uploads', express.static(UPLOADS_DIR));
 app.use(express.static(PUBLIC_DIR));
+
+app.get('/api/health', (_, res) => {
+  res.json({ status: 'ok', service: 'vibe-chat', uptimeSeconds: Math.floor(process.uptime()) });
+});
 
 // Multer storage with strict filename & MIME filtering
 const ALLOWED_MIME_PREFIXES = ['image/', 'video/', 'audio/', 'application/pdf', 'text/plain', 'application/zip', 'application/json', 'application/vnd.', 'application/msword'];
